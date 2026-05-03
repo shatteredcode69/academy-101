@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=yes">
+  <title>Semester Final Stretch · Bucket List+</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at 10% 20%, #0b1120, #030712);
+      color: #eef2ff;
+      padding: 1.2rem 1rem 2rem;
+      min-height: 100vh;
+    }
+
+    .app-container {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+    .header h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #c084fc, #60a5fa);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: -0.3px;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .header p {
+      color: #9ca3af;
+      margin-top: 0.5rem;
+      font-size: 0.9rem;
+    }
+    .stats-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
+      margin: 1.5rem 0 0.5rem;
+    }
+    .stat-card {
+      background: rgba(30, 35, 48, 0.7);
+      backdrop-filter: blur(8px);
+      border-radius: 2rem;
+      padding: 0.4rem 1.2rem;
+      border: 1px solid #2d3748;
+      font-weight: 500;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .bucket-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1.5rem;
+      margin: 2rem 0 1.5rem;
+    }
+
+    .card {
+      background: #111827;
+      border-radius: 1.8rem;
+      border: 1px solid #2a3342;
+      box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.4);
+      transition: transform 0.2s ease, border-color 0.2s;
+      overflow: hidden;
+    }
+    .card:hover {
+      border-color: #4b5563;
+      transform: translateY(-3px);
+    }
+    .card-header {
+      padding: 1.2rem 1.3rem 0.6rem;
+      border-bottom: 1px solid #1f2937;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .card-header h3 {
+      font-size: 1.25rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .card-header h3 i {
+      color: #818cf8;
+    }
+    .card-body {
+      padding: 1rem 1.3rem 1.3rem;
+    }
+    .counter-group {
+      display: flex;
+      justify-content: space-between;
+      background: #1e293b;
+      border-radius: 1.2rem;
+      padding: 0.8rem 1rem;
+      margin-bottom: 0.9rem;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+    }
+    .counter-item {
+      flex: 1;
+      text-align: center;
+      background: #0f172a;
+      border-radius: 1rem;
+      padding: 0.5rem 0.2rem;
+    }
+    .counter-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      font-weight: 500;
+      color: #9ca3af;
+    }
+    .counter-value {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: #facc15;
+      line-height: 1;
+      margin: 0.2rem 0;
+    }
+    .action-buttons {
+      display: flex;
+      gap: 0.7rem;
+      justify-content: center;
+      margin-top: 0.2rem;
+    }
+    .btn-icon {
+      background: #2d3748;
+      border: none;
+      color: #e2e8f0;
+      padding: 0.5rem 1rem;
+      border-radius: 2rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-icon:active { transform: scale(0.96); }
+    .btn-primary { background: #3b4259; }
+    .btn-primary:hover { background: #4c5a7a; }
+    .btn-warning {
+      background: #92400e30;
+      border: 1px solid #b45309;
+      color: #fdba74;
+    }
+    .project-status {
+      margin-top: 0.8rem;
+      background: #1e293b;
+      border-radius: 1.2rem;
+      padding: 0.6rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+    .daily-section, .stretch-section {
+      background: #0f172a;
+      border-radius: 1.8rem;
+      padding: 1rem 1.5rem 1.3rem;
+      margin-top: 1.5rem;
+      border: 1px solid #293548;
+    }
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+    .daily-list, .deadline-list, .priority-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+    .daily-item, .deadline-item, .priority-item {
+      background: #1e293b;
+      border-radius: 3rem;
+      padding: 0.5rem 1.2rem 0.5rem 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      flex: 1 0 auto;
+    }
+    .deadline-item, .priority-item {
+      border-radius: 1.2rem;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+    .daily-check {
+      width: 1.2rem;
+      height: 1.2rem;
+      accent-color: #8b5cf6;
+    }
+    .completed-text {
+      text-decoration: line-through;
+      opacity: 0.6;
+    }
+    .btn-outline {
+      background: transparent;
+      border: 1px solid #4b5563;
+      padding: 0.5rem 1.2rem;
+      border-radius: 2.2rem;
+      color: #cbd5e1;
+      font-weight: 500;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .btn-outline:hover {
+      background: #374151;
+      border-color: #8b5cf6;
+    }
+    .btn-danger {
+      background: #7f1a1a30;
+      border-color: #b91c1c;
+      color: #fca5a5;
+    }
+    .timer-panel {
+      background: #111827cc;
+      border-radius: 2rem;
+      padding: 0.8rem 1.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    .timer-display {
+      font-size: 2rem;
+      font-weight: 700;
+      font-family: monospace;
+      letter-spacing: 2px;
+      background: #00000055;
+      padding: 0.2rem 1rem;
+      border-radius: 3rem;
+    }
+    .progress-bar-container {
+      background: #2d3748;
+      border-radius: 2rem;
+      height: 0.7rem;
+      width: 100%;
+      margin: 0.5rem 0 1rem;
+    }
+    .progress-fill {
+      background: linear-gradient(90deg, #a78bfa, #c084fc);
+      width: 0%;
+      height: 100%;
+      border-radius: 2rem;
+      transition: width 0.3s;
+    }
+    input, select {
+      background: #1e293b;
+      border: 1px solid #334155;
+      padding: 0.4rem 0.8rem;
+      border-radius: 2rem;
+      color: white;
+      font-size: 0.8rem;
+    }
+    .flex-between {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    @media (max-width: 700px) {
+      .bucket-grid { grid-template-columns: 1fr; }
+      .counter-group { flex-direction: column; }
+    }
+    .badge-urgent {
+      background: #b91c1c80;
+      padding: 0.2rem 0.6rem;
+      border-radius: 2rem;
+      font-size: 0.7rem;
+    }
+    i {
+      margin-right: 0.2rem;
+    }
+  </style>
+</head>
+<body>
+<div class="app-container" id="appContainer">
+  <div class="header">
+    <h1><i class="fas fa-calendar-check"></i> Final Stretch · Semester Vault</h1>
+    <p>✔️ quizzes · assignments · deadlines · study timer · last month priority</p>
+    <div class="stats-row" id="statsPanel"></div>
+  </div>
+
+  <!-- overall progress bar -->
+  <div class="progress-bar-container" id="globalProgressBar">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+
+  <!-- dynamic courses grid -->
+  <div id="coursesGrid" class="bucket-grid"></div>
+
+  <!-- daily 1‑hour commitments -->
+  <div class="daily-section">
+    <div class="section-title"><i class="fas fa-clock"></i> <span>⚡ Daily 1h non‑negotiable</span></div>
+    <div id="dailyTasksContainer" class="daily-list"></div>
+    <div class="flex-between">
+      <button id="resetDailyBtn" class="btn-outline"><i class="fas fa-rotate-left"></i> Reset daily</button>
+      <button id="globalResetBtn" class="btn-outline btn-danger"><i class="fas fa-trash-alt"></i> Full reset</button>
+      <button id="reminderTriggerBtn" class="btn-outline"><i class="fas fa-bell"></i> Reminder</button>
+    </div>
+  </div>
+
+  <!-- last month STRETCH features: deadlines + priority + Pomodoro -->
+  <div class="stretch-section">
+    <div class="section-title"><i class="fas fa-hourglass-half"></i> <span>🔥 Last month accelerator</span></div>
+    
+    <!-- Deadlines countdown -->
+    <div style="margin-bottom: 1.2rem;">
+      <div class="flex-between" style="margin-bottom: 0.8rem;">
+        <span><i class="fas fa-skull-crosswalk"></i> <strong>Exam & project deadlines</strong></span>
+        <div style="display: flex; gap: 0.5rem;">
+          <input type="text" id="deadlineName" placeholder="e.g., Final Exam PDC" style="width: 140px;">
+          <input type="date" id="deadlineDate">
+          <button id="addDeadlineBtn" class="btn-icon btn-primary">+ Add</button>
+        </div>
+      </div>
+      <div id="deadlinesList" class="deadline-list"></div>
+    </div>
+
+    <!-- Priority must-do tasks (last month specific) -->
+    <div style="margin-bottom: 1.2rem;">
+      <div class="flex-between" style="margin-bottom: 0.8rem;">
+        <span><i class="fas fa-list-ul"></i> <strong>🚀 Priority crush list (edit anytime)</strong></span>
+        <button id="addPriorityBtn" class="btn-icon btn-primary"><i class="fas fa-plus"></i> Add priority</button>
+      </div>
+      <div id="priorityListContainer" class="priority-list"></div>
+    </div>
+
+    <!-- Pomodoro Focus Timer -->
+    <div>
+      <div class="flex-between" style="margin-bottom: 0.5rem;">
+        <span><i class="fas fa-stopwatch"></i> <strong>🍅 Focus Timer (Pomodoro)</strong></span>
+        <div>
+          <button id="pomodoroStudyBtn" class="btn-outline" style="background:#3b4259;">25 min study</button>
+          <button id="pomodoroBreakBtn" class="btn-outline">5 min break</button>
+        </div>
+      </div>
+      <div class="timer-panel">
+        <span id="timerLabel" style="font-weight: 500;">Study session</span>
+        <span id="timerDisplay" class="timer-display">25:00</span>
+        <div>
+          <button id="timerStartBtn" class="btn-icon"><i class="fas fa-play"></i> Start</button>
+          <button id="timerPauseBtn" class="btn-icon"><i class="fas fa-pause"></i> Pause</button>
+          <button id="timerResetBtn" class="btn-icon"><i class="fas fa-stop"></i> Reset</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer style="text-align: center; font-size: 0.7rem; margin-top: 1.5rem;">✓ Track everything · Countdown to finals · Stay focused</footer>
+</div>
+
+<script>
+  // ---------- DATA MODELS ----------
+  let courses = [];
+  let dailyTasks = [];
+
+  // new last-month data
+  let deadlines = [];    // { name, dateISO, id }
+  let priorityTasks = []; // { text, completed, id }
+
+  // Timer
+  let timerInterval = null;
+  let timerSeconds = 25 * 60;  // default study 25 min
+  let isTimerRunning = false;
+  let currentTimerMode = "study"; // study / break
+
+  // Defaults
+  const DEFAULT_COURSES = [
+    { name: "Technical and Business Writing", quizzes: 2, assignments: 1, hasProject: false, projectCompleted: false },
+    { name: "Web Design and Development", quizzes: 1, assignments: 1, hasProject: false, projectCompleted: false },
+    { name: "Graph Theory", quizzes: 2, assignments: 1, hasProject: false, projectCompleted: false },
+    { name: "Parallel and Distributed Computing", quizzes: 2, assignments: 2, hasProject: false, projectCompleted: false },
+    { name: "Mobile App Development", quizzes: 2, assignments: 3, hasProject: true, projectCompleted: false },
+    { name: "Psychology", quizzes: 2, assignments: 1, hasProject: false, projectCompleted: false }
+  ];
+  const DEFAULT_DAILY = [
+    { id: 0, label: "🌐 Internship hunt (1 hour)", completed: false },
+    { id: 1, label: "🔬 Research (1 hour)", completed: false },
+    { id: 2, label: "💻 Side projects (1 hour)", completed: false }
+  ];
+
+  // Helper: save everything
+  function saveAllToLocal() {
+    const state = { courses, dailyTasks, deadlines, priorityTasks };
+    localStorage.setItem("academicFinalStretch", JSON.stringify(state));
+  }
+
+  function loadFromLocal() {
+    const stored = localStorage.getItem("academicFinalStretch");
+    if (stored) {
+      try {
+        const data = JSON.parse(stored);
+        courses = data.courses || JSON.parse(JSON.stringify(DEFAULT_COURSES));
+        dailyTasks = data.dailyTasks || JSON.parse(JSON.stringify(DEFAULT_DAILY));
+        deadlines = data.deadlines || [];
+        priorityTasks = data.priorityTasks || [];
+        // ensure each course has project fields
+        courses = courses.map(c => ({ ...c, hasProject: c.hasProject === undefined ? false : c.hasProject, projectCompleted: c.projectCompleted === undefined ? false : c.projectCompleted }));
+        return;
+      } catch(e) {}
+    }
+    courses = JSON.parse(JSON.stringify(DEFAULT_COURSES));
+    dailyTasks = JSON.parse(JSON.stringify(DEFAULT_DAILY));
+    deadlines = [];
+    priorityTasks = [];
+    // add 2 example priority tasks for last month flavour
+    priorityTasks = [
+      { id: Date.now()+1, text: "📖 Review Graph Theory proofs", completed: false },
+      { id: Date.now()+2, text: "📱 MAD project final testing", completed: false }
+    ];
+  }
+
+  // operations
+  function decrementQuiz(idx) { if (courses[idx].quizzes > 0) { courses[idx].quizzes--; saveAllToLocal(); renderAll(); } }
+  function decrementAssign(idx) { if (courses[idx].assignments > 0) { courses[idx].assignments--; saveAllToLocal(); renderAll(); } }
+  function toggleProject(idx) { if (courses[idx].hasProject) { courses[idx].projectCompleted = !courses[idx].projectCompleted; saveAllToLocal(); renderAll(); } }
+  function toggleDailyTask(taskId, completed) { let t = dailyTasks.find(t=>t.id===taskId); if(t){ t.completed=completed; saveAllToLocal(); renderAll(); } }
+  function resetDailyOnly() { dailyTasks.forEach(t=>t.completed=false); saveAllToLocal(); renderAll(); showToast("Daily tasks reset",1000); }
+  function fullReset() { courses = JSON.parse(JSON.stringify(DEFAULT_COURSES)); dailyTasks = JSON.parse(JSON.stringify(DEFAULT_DAILY)); deadlines = []; priorityTasks = [ { id: Date.now()+1, text: "📖 Review Graph Theory proofs", completed: false }, { id: Date.now()+2, text: "📱 MAD project final testing", completed: false } ]; saveAllToLocal(); renderAll(); showToast("All progress reset (incl. deadlines & priorities)", 1800); stopTimer(); }
+
+  // deadlines
+  function addDeadline(name, dateISO) {
+    if(!name.trim()) name = "Deadline";
+    if(!dateISO) return showToast("Please select a date", 1000);
+    deadlines.push({ id: Date.now(), name: name.trim(), date: dateISO });
+    saveAllToLocal();
+    renderAll();
+  }
+  function removeDeadline(id) { deadlines = deadlines.filter(d => d.id !== id); saveAllToLocal(); renderAll(); }
+  // priority tasks
+  function addPriorityTask(text) {
+    if(!text.trim()) text = "Important task";
+    priorityTasks.push({ id: Date.now(), text: text.trim(), completed: false });
+    saveAllToLocal();
+    renderAll();
+  }
+  function togglePriorityComplete(id) {
+    let task = priorityTasks.find(t=>t.id===id);
+    if(task) { task.completed = !task.completed; saveAllToLocal(); renderAll(); }
+  }
+  function removePriorityTask(id) { priorityTasks = priorityTasks.filter(t=>t.id!==id); saveAllToLocal(); renderAll(); }
+
+  // compute overall completion (quizzes+assignments+project+ dailies? we combine)
+  function computeOverallProgress() {
+    let totalItems = 0;
+    let completedItems = 0;
+    courses.forEach(c => {
+      totalItems += c.quizzes + c.assignments;
+      if(c.hasProject) totalItems += 1;
+      completedItems += (c.quizzes === 0 ? c.quizzes : 0); // quizzes originally counted, we need actual remaining logic better: original total?
+    });
+    // actually easier: total remaining vs initial. But dynamic: we define initial totals from defaults.
+    // Better: compute original totals by cloning default courses once. But for brevity use definition: all quizzes/assignments sum from DEFAULT_COURSES
+    let originalTotal = 0;
+    DEFAULT_COURSES.forEach(def => { originalTotal += def.quizzes + def.assignments; if(def.hasProject) originalTotal += 1; });
+    let currentCompleted = 0;
+    courses.forEach((c, idx) => {
+      let orig = DEFAULT_COURSES[idx];
+      if(orig) {
+        let origQuizzes = orig.quizzes, origAssign = orig.assignments;
+        let doneQuizzes = origQuizzes - c.quizzes;
+        let doneAssign = origAssign - c.assignments;
+        currentCompleted += doneQuizzes + doneAssign;
+        if(c.hasProject && c.projectCompleted) currentCompleted += 1;
+      }
+    });
+    let percent = originalTotal === 0 ? 0 : Math.min(100, Math.floor((currentCompleted / originalTotal) * 100));
+    return { percent, currentCompleted, originalTotal };
+  }
+
+  // update progress bar
+  function updateProgressBar() { let { percent } = computeOverallProgress(); let fill=document.getElementById('progressFill'); if(fill) fill.style.width = percent+"%"; }
+
+  // reminder function (browser notif)
+  function triggerReminder() {
+    let pendingQuizzes=0, pendingAssign=0, pendingProjects=0, pendingDaily= dailyTasks.filter(d=>!d.completed).length;
+    courses.forEach(c=>{ pendingQuizzes+=c.quizzes; pendingAssign+=c.assignments; if(c.hasProject && !c.projectCompleted) pendingProjects++; });
+    let deadlineSoon = deadlines.filter(d => { let days = daysUntil(d.date); return days>=0 && days<=5; }).length;
+    let msg = `📚 Reminder: ${pendingQuizzes} quizzes · ${pendingAssign} assignments · ${pendingProjects} projects · ${pendingDaily} daily tasks.`;
+    if(deadlineSoon) msg += ` ⚠️ ${deadlineSoon} deadline(s) within 5 days!`;
+    if ("Notification" in window) {
+      if (Notification.permission === "granted") new Notification("🎓 Final Stretch", { body: msg });
+      else if (Notification.permission !== "denied") Notification.requestPermission();
+      else showToast(msg, 2500);
+    } else showToast(msg, 2500);
+  }
+
+  function daysUntil(dateISO) { const today = new Date(); today.setHours(0,0,0,0); const target = new Date(dateISO); target.setHours(0,0,0,0); const diff = Math.ceil((target - today) / (1000*60*60*24)); return diff; }
+
+  // -------------------- RENDER everything --------------------
+  function renderAll() {
+    // stats panel
+    let stats = { quizzes:0, assignments:0, projects:0, dailyIncomplete: dailyTasks.filter(d=>!d.completed).length };
+    courses.forEach(c=>{ stats.quizzes+=c.quizzes; stats.assignments+=c.assignments; if(c.hasProject && !c.projectCompleted) stats.projects++; });
+    document.getElementById('statsPanel').innerHTML = `<div class="stat-card"><i class="fas fa-pen-fancy"></i> Quizzes: ${stats.quizzes}</div><div class="stat-card"><i class="fas fa-file-alt"></i> Assign: ${stats.assignments}</div><div class="stat-card"><i class="fas fa-tasks"></i> Projects: ${stats.projects}</div><div class="stat-card"><i class="fas fa-hourglass-half"></i> Daily open: ${stats.dailyIncomplete}</div>`;
+    updateProgressBar();
+
+    // courses grid
+    const grid = document.getElementById('coursesGrid');
+    grid.innerHTML = '';
+    courses.forEach((course, idx) => {
+      const card = document.createElement('div'); card.className = 'card';
+      card.innerHTML = `<div class="card-header"><h3><i class="fas fa-graduation-cap"></i> ${course.name}</h3></div><div class="card-body">
+        <div class="counter-group"><div class="counter-item"><div class="counter-label"><i class="fas fa-question-circle"></i> QUIZZES</div><div class="counter-value">${course.quizzes}</div><div class="action-buttons"><button class="btn-icon btn-primary dec-quiz" data-idx="${idx}"><i class="fas fa-check-circle"></i> Complete 1</button></div></div>
+        <div class="counter-item"><div class="counter-label"><i class="fas fa-laptop-code"></i> ASSIGNMENTS</div><div class="counter-value">${course.assignments}</div><div class="action-buttons"><button class="btn-icon btn-primary dec-assign" data-idx="${idx}"><i class="fas fa-check-double"></i> Complete 1</button></div></div></div>`;
+      if (course.hasProject) {
+        card.querySelector('.card-body').innerHTML += `<div class="project-status"><span><i class="fas fa-rocket"></i> MAD Semester Project</span><span class="project-badge" style="background:${course.projectCompleted ? '#15803d20' : '#b4530920'};border:1px solid ${course.projectCompleted ? '#15803d' : '#b45309'}">${course.projectCompleted ? '✅ COMPLETED' : '⚠️ PENDING'}</span><button class="btn-icon btn-warning toggle-project" data-idx="${idx}"><i class="fas ${course.projectCompleted ? 'fa-undo-alt' : 'fa-check'}"></i> ${course.projectCompleted ? 'Undo' : 'Complete'}</button></div>`;
+      }
+      grid.appendChild(card);
+    });
+    // attach events via delegation (handled globally)
+    // daily tasks
+    const dailyContainer = document.getElementById('dailyTasksContainer');
+    dailyContainer.innerHTML = '';
+    dailyTasks.forEach(task => {
+      const div = document.createElement('div'); div.className = 'daily-item';
+      div.innerHTML = `<input type="checkbox" class="daily-check" data-id="${task.id}" ${task.completed ? 'checked' : ''}><label class="${task.completed ? 'completed-text' : ''}" style="flex:1;"><i class="fas fa-hourglass-start"></i> ${task.label}</label>`;
+      dailyContainer.appendChild(div);
+    });
+
+    // deadlines rendering
+    const deadlineDiv = document.getElementById('deadlinesList');
+    deadlineDiv.innerHTML = '';
+    if (deadlines.length === 0) deadlineDiv.innerHTML = '<div style="color:#9ca3af; padding:0.5rem;">➕ Add important deadlines (exam, project submission)</div>';
+    deadlines.forEach(d => {
+      const days = daysUntil(d.date);
+      const urgency = days < 0 ? 'Expired' : (days <= 3 ? '⚠️ URGENT' : (days <= 7 ? '🔔 Soon' : `${days} days left`));
+      const badgeColor = days < 0 ? '#6b7280' : (days <= 3 ? '#ef4444' : '#facc15');
+      const item = document.createElement('div'); item.className = 'deadline-item';
+      item.innerHTML = `<div><strong>${d.name}</strong><br><span style="font-size:0.7rem;">${d.date} · ${urgency}</span></div><div><button class="btn-icon remove-deadline" data-id="${d.id}" style="background:#4b5563;"><i class="fas fa-trash"></i></button></div>`;
+      deadlineDiv.appendChild(item);
+    });
+
+    // priority tasks
+    const priorityContainer = document.getElementById('priorityListContainer');
+    priorityContainer.innerHTML = '';
+    priorityTasks.forEach(p => {
+      const pDiv = document.createElement('div'); pDiv.className = 'priority-item';
+      pDiv.innerHTML = `<input type="checkbox" class="priority-check" data-id="${p.id}" ${p.completed ? 'checked' : ''}><label style="flex:2; ${p.completed ? 'text-decoration:line-through; opacity:0.7' : ''}"><i class="fas fa-bullseye"></i> ${p.text}</label><button class="btn-icon remove-priority" data-id="${p.id}" style="background:#b91c1c80;"><i class="fas fa-times"></i></button>`;
+      priorityContainer.appendChild(pDiv);
+    });
+  }
+
+  // Timer functions
+  function updateTimerDisplay() { let mins = Math.floor(timerSeconds/60); let secs = timerSeconds%60; document.getElementById('timerDisplay').innerText = `${mins.toString().padStart(2,'0')}:${secs.toString().padStart(2,'0')}`; }
+  function stopTimer() { if(timerInterval) { clearInterval(timerInterval); timerInterval=null; } isTimerRunning=false; }
+  function startTimer() { if(timerInterval) stopTimer(); isTimerRunning=true; timerInterval = setInterval(()=>{ if(timerSeconds<=0){ stopTimer(); showToast(`⏰ ${currentTimerMode==='study'? 'Study session complete! Take a break.' : 'Break over, stay strong!'}`, 2000); if(currentTimerMode==='study'){ setTimerMode('break',5*60); startTimer(); } else { setTimerMode('study',25*60); startTimer(); } } else { timerSeconds--; updateTimerDisplay(); } }, 1000); }
+  function setTimerMode(mode, seconds) { currentTimerMode=mode; timerSeconds=seconds; updateTimerDisplay(); document.getElementById('timerLabel').innerText = mode==='study' ? '🍅 Study session' : '☕ Break time'; }
+  function resetTimerToMode() { if(currentTimerMode==='study') setTimerMode('study',25*60); else setTimerMode('break',5*60); stopTimer(); }
+  
+  // global event delegation
+  function bindGlobalEvents() {
+    document.getElementById('appContainer').addEventListener('click', (e) => {
+      const quizBtn = e.target.closest('.dec-quiz'); if(quizBtn){ let idx=quizBtn.getAttribute('data-idx'); if(idx!==null) decrementQuiz(parseInt(idx)); return; }
+      const assignBtn = e.target.closest('.dec-assign'); if(assignBtn){ let idx=assignBtn.getAttribute('data-idx'); if(idx!==null) decrementAssign(parseInt(idx)); return; }
+      const projBtn = e.target.closest('.toggle-project'); if(projBtn){ let idx=projBtn.getAttribute('data-idx'); if(idx!==null) toggleProject(parseInt(idx)); return; }
+      const removeDead = e.target.closest('.remove-deadline'); if(removeDead){ let id=parseInt(removeDead.getAttribute('data-id')); removeDeadline(id); return; }
+      const removePri = e.target.closest('.remove-priority'); if(removePri){ let id=parseInt(removePri.getAttribute('data-id')); removePriorityTask(id); return; }
+    });
+    document.getElementById('dailyTasksContainer')?.addEventListener('change', (e) => { let chk = e.target.closest('.daily-check'); if(chk){ let id=parseInt(chk.getAttribute('data-id')); toggleDailyTask(id, chk.checked); } });
+    document.getElementById('priorityListContainer')?.addEventListener('change', (e) => { let chk = e.target.closest('.priority-check'); if(chk){ let id=parseInt(chk.getAttribute('data-id')); togglePriorityComplete(id); } });
+    document.getElementById('addDeadlineBtn')?.addEventListener('click',()=>{ let name=document.getElementById('deadlineName').value; let date=document.getElementById('deadlineDate').value; addDeadline(name,date); });
+    document.getElementById('addPriorityBtn')?.addEventListener('click',()=>{ let txt=prompt("Enter priority task (e.g., Finish project report)"); if(txt) addPriorityTask(txt); });
+    document.getElementById('resetDailyBtn')?.addEventListener('click',()=>resetDailyOnly());
+    document.getElementById('globalResetBtn')?.addEventListener('click',()=>{ if(confirm("⚠️ Full reset removes deadlines & priorities too?")) fullReset(); });
+    document.getElementById('reminderTriggerBtn')?.addEventListener('click',()=>triggerReminder());
+    // Timer
+    document.getElementById('pomodoroStudyBtn')?.addEventListener('click',()=>{ stopTimer(); setTimerMode('study',25*60); });
+    document.getElementById('pomodoroBreakBtn')?.addEventListener('click',()=>{ stopTimer(); setTimerMode('break',5*60); });
+    document.getElementById('timerStartBtn')?.addEventListener('click',()=>{ if(!isTimerRunning) startTimer(); else showToast("Timer already running",800); });
+    document.getElementById('timerPauseBtn')?.addEventListener('click',()=>{ stopTimer(); });
+    document.getElementById('timerResetBtn')?.addEventListener('click',()=>{ stopTimer(); resetTimerToMode(); });
+  }
+
+  function showToast(msg, dur=1500){ let t=document.getElementById('dynamic-toast'); if(!t){ t=document.createElement('div'); t.id='dynamic-toast'; t.style.cssText='position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#1e293b;color:#facc15;padding:8px 18px;border-radius:40px;z-index:999;font-size:0.8rem;'; document.body.appendChild(t); } t.innerText=msg; t.style.display='block'; setTimeout(()=>{ t.style.opacity='0'; setTimeout(()=>t.style.display='none',300); },dur); t.style.opacity='1'; }
+  
+  function init() { loadFromLocal(); renderAll(); bindGlobalEvents(); setTimerMode('study',25*60); updateTimerDisplay(); }
+  init();
+</script>
+</body>
+</html>
+```
